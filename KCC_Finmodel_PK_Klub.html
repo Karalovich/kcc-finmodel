@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCC #1 — Финансовая модель для ПК-клуба</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    line-height: 1.5;
+    padding: 24px 16px;
+  }
+  .container { max-width: 640px; margin: 0 auto; }
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header p {
+    font-size: 16px;
+    color: #6e6e73;
+  }
+  .badge {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6e6e73;
+    margin-bottom: 16px;
+  }
+  .slider-group {
+    margin-bottom: 20px;
+  }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  .slider-label span:first-child { color: #424245; }
+  .slider-label span:last-child {
+    font-weight: 600;
+    font-size: 17px;
+    color: #000;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #e5e5ea;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #000;
+    cursor: pointer;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #000;
+    cursor: pointer;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .result-block {
+    border-top: 1px solid #e5e5ea;
+    padding-top: 16px;
+    margin-top: 8px;
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 15px;
+    border-bottom: 1px solid #f2f2f7;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-row .label { color: #424245; }
+  .result-row .value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .result-row.total {
+    padding-top: 14px;
+    margin-top: 4px;
+    border-top: 2px solid #000;
+    border-bottom: none;
+  }
+  .result-row.total .label {
+    font-size: 17px;
+    font-weight: 600;
+    color: #000;
+  }
+  .result-row.total .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: -0.5px;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .compare-cell {
+    background: #f5f5f7;
+    border-radius: 12px;
+    padding: 16px 8px;
+    text-align: center;
+  }
+  .compare-cell.highlight {
+    background: #000;
+    color: #fff;
+  }
+  .compare-cell.highlight.green {
+    background: #34c759;
+  }
+  .compare-cell .small {
+    font-size: 12px;
+    color: #6e6e73;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .compare-cell.highlight .small { color: rgba(255,255,255,0.7); }
+  .compare-cell .big {
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .guarantees {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .guarantee-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #424245;
+  }
+  .guarantee-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    background: #000;
+    color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 32px;
+    padding: 24px;
+    color: #6e6e73;
+    font-size: 14px;
+  }
+  .footer a {
+    color: #000;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .cta {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 18px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  @media (max-width: 480px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    .guarantees { grid-template-columns: 1fr; }
+    .result-row.total .value { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="badge">KCC #1 — Krasnoyarsk Cyber Circuit</div>
+    <h1>Сколько заработает ваш клуб за 1 день?</h1>
+    <p>Гибридная лига CS2 & Dota 2 — финал проходит у вас</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Настройте параметры</div>
+    
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Команд в турнире</span>
+        <span id="val-teams">24</span>
+      </div>
+      <input type="range" id="slider-teams" min="14" max="32" value="24">
+    </div>
+    
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Гостей в баре</span>
+        <span id="val-guests">45</span>
+      </div>
+      <input type="range" id="slider-guests" min="20" max="80" value="45">
+    </div>
+    
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Средний чек в баре, ₽</span>
+        <span id="val-check">350</span>
+      </div>
+      <input type="range" id="slider-check" min="200" max="600" step="50" value="350">
+    </div>
+
+    <div class="result-block">
+      <div class="result-row">
+        <span class="label">30% от взносов команд (5 000 ₽)</span>
+        <span class="value" id="out-fees">36 000 ₽</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Бар-выручка (100% клубу)</span>
+        <span class="value" id="out-bar">15 750 ₽</span>
+      </div>
+      <div class="result-row total">
+        <span class="label">Итого за 1 турнирный день</span>
+        <span class="value" id="out-total">51 750 ₽</span>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-cell">
+        <div class="small">Обычный будний</div>
+        <div class="big" id="out-normal">8 500 ₽</div>
+      </div>
+      <div class="compare-cell highlight green">
+        <div class="small">Рост выручки</div>
+        <div class="big" id="out-growth">×6,1</div>
+      </div>
+      <div class="compare-cell highlight">
+        <div class="small">За 4 турнира (год)</div>
+        <div class="big" id="out-year">207 000 ₽</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Что получает клуб</div>
+    <div class="guarantees">
+      <div class="guarantee-item">
+        <div class="guarantee-icon">0</div>
+        <div><strong>0 ₽ вложений</strong><br>Нет аренды, нет скрытых платежей</div>
+      </div>
+      <div class="guarantee-item">
+        <div class="guarantee-icon">₽</div>
+        <div><strong>Оплата за 48 часов</strong><br>30% от взносов + вся бар-выручка</div>
+      </div>
+      <div class="guarantee-item">
+        <div class="guarantee-icon">🔒</div>
+        <div><strong>NDA на клиентов</strong><br>База участников — только ваша</div>
+      </div>
+      <div class="guarantee-item">
+        <div class="guarantee-icon">📺</div>
+        <div><strong>Бесплатный PR</strong><br>Упоминания в стриме и соцсетях</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Что нужно от клуба</div>
+    <div style="font-size:15px; color:#424245; line-height:1.7;">
+      • 20+ игровых ПК (мин. GTX 1660 / Ryzen 5 / 16 GB RAM / SSD)<br>
+      • Интернет ≥ 100 Мбит/с + резервный 4G (опционально)<br>
+      • 2 администратора на время турнира<br>
+      • Бармен в обычном режиме<br>
+      • Всё остальное — баннеры, стрим, судьи, настройка — берём на себя
+    </div>
+  </div>
+
+  <div class="cta">
+    Эксклюзив: только 1 клуб в Красноярске на пилотный сезон
+  </div>
+
+  <div class="footer">
+    <strong>Андрей Королевич</strong><br>
+    Организатор KCC #1 — Krasnoyarsk Cyber Circuit<br><br>
+    📞 +7 (993) 782-49-77<br>
+    💬 Telegram: @Karlovich_Karalovich<br>
+    ✉️ andy.go45@mail.ru<br><br>
+    <span style="font-size:12px;">Финмодель, договор и полное КП — по запросу в течение 2 часов</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  const teamsSlider = document.getElementById('slider-teams');
+  const guestsSlider = document.getElementById('slider-guests');
+  const checkSlider = document.getElementById('slider-check');
+  
+  function fmt(n) {
+    return n.toLocaleString('ru-RU') + ' ₽';
+  }
+  
+  function calc() {
+    const teams = parseInt(teamsSlider.value);
+    const guests = parseInt(guestsSlider.value);
+    const check = parseInt(checkSlider.value);
+    const entryFee = 5000;
+    const clubShare = 0.30;
+    
+    const feeIncome = teams * entryFee * clubShare;
+    const barIncome = guests * check;
+    const total = feeIncome + barIncome;
+    const normalDay = 8500;
+    const growth = total / normalDay;
+    const yearTotal = total * 4;
+    
+    document.getElementById('val-teams').textContent = teams;
+    document.getElementById('val-guests').textContent = guests;
+    document.getElementById('val-check').textContent = check;
+    document.getElementById('out-fees').textContent = fmt(feeIncome);
+    document.getElementById('out-bar').textContent = fmt(barIncome);
+    document.getElementById('out-total').textContent = fmt(total);
+    document.getElementById('out-normal').textContent = fmt(normalDay);
+    document.getElementById('out-growth').textContent = '×' + growth.toFixed(1).replace('.', ',');
+    document.getElementById('out-year').textContent = fmt(yearTotal);
+  }
+  
+  teamsSlider.addEventListener('input', calc);
+  guestsSlider.addEventListener('input', calc);
+  checkSlider.addEventListener('input', calc);
+  calc();
+})();
+</script>
+</body>
+</html>
